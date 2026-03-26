@@ -74,6 +74,8 @@ pnpm build
 
 ## Deploying to Fly.io
 
+Install the Fly.io CLI (`flyctl`): <https://fly.io/docs/flyctl/install/>
+
 This repo includes a starter `fly.toml`. Update the Fly app name before the first deploy if needed.
 
 ```bash
