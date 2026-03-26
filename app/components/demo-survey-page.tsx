@@ -38,8 +38,8 @@ export function DemoSurveyPage({
       <Card className="overflow-hidden">
         <CardHeader className="border-b border-[var(--color-line)]">
           <div className="flex flex-wrap items-center gap-3">
-            <Badge>Step 1</Badge>
-            <Badge>Survey Scaffold</Badge>
+            <Badge>Workshop Demo</Badge>
+            <Badge>Voice Interview</Badge>
           </div>
           <CardTitle>{survey.title}</CardTitle>
           <CardDescription>{survey.description}</CardDescription>
@@ -75,8 +75,9 @@ export function DemoSurveyPage({
               </span>
             </div>
             <p className="mt-4 text-sm leading-7 text-[var(--color-muted)]">
-              The interviewer button is visible here on purpose. The next workshop step
-              wires it to the Realtime token endpoint and browser audio session.
+              Click the talk button to open the realtime session. Once connected, the
+              assistant starts the interview, transcript bubbles stream below, and the
+              insights panel unlocks when the survey finishes.
             </p>
             <Button className="mt-6 gap-2" disabled={talkDisabled} onClick={onTalk}>
               <Mic className="size-4" />

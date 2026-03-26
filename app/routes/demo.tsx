@@ -89,6 +89,8 @@ export default function DemoRoute() {
       setErrorMessage(null);
       setIsConnecting(true);
       setInsights(null);
+      setTranscriptEntries([]);
+      transcriptEntriesRef.current = [];
       completionTriggeredRef.current = false;
       setStatus("Requesting session");
 
@@ -172,7 +174,12 @@ export default function DemoRoute() {
       onTalk={handleTalk}
       statusLabel={status}
       survey={survey}
-      talkDisabled={isConnecting || status === "Interview live"}
+      talkDisabled={
+        isConnecting ||
+        status === "Interview live" ||
+        status === "Interview complete" ||
+        insightsLoading
+      }
       transcriptEntries={transcriptEntries}
       insights={insights}
       insightsLoading={insightsLoading}
