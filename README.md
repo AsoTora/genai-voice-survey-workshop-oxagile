@@ -8,6 +8,67 @@ Public starter repo for a 60-minute live workshop that builds a voice-powered su
 - The workshop is taught branch-by-branch. Each named branch represents a checkpoint attendees can jump to if they fall behind.
 - The final app is a single-page voice interviewer: talk to an AI voice, answer 5 survey questions, then view structured insights.
 
+## What The Complete Branch Includes
+
+- A hardcoded 5-question employee-experience survey in JSON
+- Browser-side OpenAI Realtime voice connection using the Agents SDK
+- Prompt-driven interview flow with live transcript rendering
+- Explicit survey completion signaling via `survey_complete`
+- Server-side insights generation with Zod-validated structured output
+- Docker and Fly.io deployment assets for the presenter fallback app
+
+## Architecture
+
+```text
+┌────────────────────────────────────────────────────────────┐
+│ Browser                                                    │
+│                                                            │
+│  React Router /demo page                                   │
+│  ├─ survey content + talk control                          │
+│  ├─ transcript panel                                       │
+│  └─ insights panel                                         │
+│                                                            │
+│  RealtimeSession (@openai/agents/realtime)                 │
+│  ├─ microphone input                                       │
+│  ├─ speaker output                                         │
+│  └─ event/history stream                                   │
+└───────────────┬───────────────────────────────┬────────────┘
+                │                               │
+                │ POST /api/token               │ WebRTC audio + events
+                │ POST /api/insights            │
+                ▼                               ▼
+┌─────────────────────────────┐     ┌────────────────────────┐
+│ Express Server              │     │ OpenAI Realtime API    │
+│                             │     │                        │
+│  GET /health                │     │  live speech-to-speech │
+│  POST /api/token            │     │  interview behavior    │
+│  POST /api/insights         │     │  tool calls            │
+└───────────────┬─────────────┘     └────────────────────────┘
+                │
+                │ Chat Completions + Zod parsing
+                ▼
+       ┌────────────────────────────┐
+       │ OpenAI Chat Completions    │
+       │                            │
+       │  summary                   │
+       │  themes[]                  │
+       │  quotes[]                  │
+       └────────────────────────────┘
+```
+
+Audio never passes through the Express server. The server only mints the short-lived Realtime client secret and performs the final transcript analysis.
+
+## Request Flow
+
+1. `/demo` loads the survey definition from local JSON.
+2. The user clicks `Talk to Interviewer`.
+3. The client requests `POST /api/token`.
+4. The browser opens an OpenAI Realtime session with the returned client secret.
+5. The assistant interviews the participant and updates the transcript view from session history.
+6. The assistant calls `survey_complete` after all 5 questions are sufficiently answered.
+7. The client sends the final transcript to `POST /api/insights`.
+8. The server validates the structured result and the UI renders summary, themes, and quotes.
+
 ## Branch Guide
 
 - `main`: bare scaffold and placeholder `/demo`
@@ -16,6 +77,8 @@ Public starter repo for a 60-minute live workshop that builds a voice-powered su
 - `step-3-interview`: prompt-driven interview flow and live transcript
 - `step-4-insights`: interview completion detection and structured insights
 - `complete`: full working demo and workshop fallback branch
+
+Prompt packs for the workshop steps live in [docs/agent-prompts.md](docs/agent-prompts.md).
 
 ## Local Setup
 
@@ -85,3 +148,11 @@ The workshop presenter should pre-deploy the `complete` branch as the public fal
 ## Presenter Notes
 
 See [docs/presenter-checklist.md](docs/presenter-checklist.md) for the branch recovery flow, fallback asset checklist, and pre-workshop runbook.
+
+## Relevant Files
+
+- [app/routes/demo.tsx](/Users/asotora/Work/oxa/voice-interview-workshop/app/routes/demo.tsx)
+- [app/lib/interviewer-prompt.ts](/Users/asotora/Work/oxa/voice-interview-workshop/app/lib/interviewer-prompt.ts)
+- [server/token.ts](/Users/asotora/Work/oxa/voice-interview-workshop/server/token.ts)
+- [server/insights.ts](/Users/asotora/Work/oxa/voice-interview-workshop/server/insights.ts)
+- [docs/agent-prompts.md](docs/agent-prompts.md)
