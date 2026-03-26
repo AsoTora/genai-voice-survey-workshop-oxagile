@@ -49,4 +49,30 @@ describe("DemoSurveyPage", () => {
     expect(screen.getByText(/welcome to the survey/i)).toBeInTheDocument();
     expect(screen.getByText(/thanks, let's do it/i)).toBeInTheDocument();
   });
+
+  it("renders structured insights after completion", () => {
+    render(
+      <DemoSurveyPage
+        insights={{
+          summary: "The participant feels positive about the team but needs more focus time.",
+          themes: ["team support", "focus time", "meeting load"],
+          quotes: [
+            {
+              text: "I do my best work when I get an uninterrupted afternoon.",
+              context: "What, if anything, makes it harder to do your best work consistently?",
+            },
+          ],
+        }}
+        statusLabel="Interview complete"
+        survey={survey}
+        talkDisabled
+      />,
+    );
+
+    expect(screen.getByText(/structured insights/i)).toBeInTheDocument();
+    expect(screen.getByText(/team support/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/i do my best work when i get an uninterrupted afternoon/i),
+    ).toBeInTheDocument();
+  });
 });

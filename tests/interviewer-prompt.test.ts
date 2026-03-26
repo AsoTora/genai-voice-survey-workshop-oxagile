@@ -9,6 +9,7 @@ describe("buildInterviewerInstructions", () => {
 
     expect(instructions).toContain("Ask each question one at a time, in order.");
     expect(instructions).toContain("After all questions are answered, thank the participant");
+    expect(instructions).toContain("Call the survey_complete tool");
     expect(instructions).toContain(survey.questions[0]);
     expect(instructions).toContain(survey.questions[4]);
   });

@@ -1,5 +1,6 @@
 import { Mic, Radio } from "lucide-react";
 
+import type { SurveyInsights } from "../lib/insights-schema";
 import type { TranscriptEntry } from "../lib/transcript-utils";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
@@ -18,6 +19,8 @@ type DemoSurveyPageProps = {
   talkDisabled?: boolean;
   errorMessage?: string | null;
   transcriptEntries?: TranscriptEntry[];
+  insights?: SurveyInsights | null;
+  insightsLoading?: boolean;
 };
 
 export function DemoSurveyPage({
@@ -27,6 +30,8 @@ export function DemoSurveyPage({
   talkDisabled = true,
   errorMessage = null,
   transcriptEntries = [],
+  insights = null,
+  insightsLoading = false,
 }: DemoSurveyPageProps) {
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col justify-center px-6 py-12 sm:px-10 lg:px-12">
@@ -107,6 +112,45 @@ export function DemoSurveyPage({
                     </div>
                   ))}
                 </div>
+              )}
+            </div>
+
+            <div className="mt-6 rounded-[1.5rem] border border-[var(--color-line)] bg-[var(--color-panel-strong)] p-4">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-accent)]">
+                Structured insights
+              </p>
+              {insightsLoading ? (
+                <p className="mt-3 text-sm leading-7 text-[var(--color-muted)]">
+                  Generating summary, themes, and notable quotes...
+                </p>
+              ) : insights ? (
+                <div className="mt-4 space-y-4">
+                  <p className="text-sm leading-7 text-[var(--color-ink)]">
+                    {insights.summary}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {insights.themes.map((theme) => (
+                      <Badge key={theme}>{theme}</Badge>
+                    ))}
+                  </div>
+                  <div className="space-y-3">
+                    {insights.quotes.map((quote) => (
+                      <blockquote
+                        className="rounded-[1.25rem] border border-[var(--color-line)] bg-white px-4 py-3 text-sm leading-7 text-[var(--color-ink)]"
+                        key={`${quote.context}-${quote.text}`}
+                      >
+                        <p>{quote.text}</p>
+                        <footer className="mt-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-muted)]">
+                          {quote.context}
+                        </footer>
+                      </blockquote>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <p className="mt-3 text-sm leading-7 text-[var(--color-muted)]">
+                  Complete the interview to unlock summary, themes, and quote highlights.
+                </p>
               )}
             </div>
           </section>
