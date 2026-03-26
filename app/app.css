@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Bricolage Grotesque", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root {
+  --color-canvas: #f6f0e5;
+  --color-panel: rgba(255, 252, 246, 0.86);
+  --color-panel-strong: #fffaf2;
+  --color-ink: #1f1c18;
+  --color-muted: #5d564a;
+  --color-accent: #1f8f6a;
+  --color-accent-ink: #0f4f3d;
+  --color-line: rgba(31, 28, 24, 0.11);
+  --shadow-panel: 0 28px 80px rgba(69, 55, 33, 0.14);
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(31, 143, 106, 0.18), transparent 32%),
+    radial-gradient(circle at top right, rgba(220, 155, 91, 0.18), transparent 28%),
+    linear-gradient(180deg, #f7f0e4 0%, #f3ecdf 100%);
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: rgba(31, 143, 106, 0.22);
+}
+
+.grain {
+  position: relative;
+}
+
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.16)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='%231f1c18' fill-opacity='.06'%3E%3Ccircle cx='12' cy='16' r='1'/%3E%3Ccircle cx='72' cy='46' r='1.2'/%3E%3Ccircle cx='152' cy='26' r='0.8'/%3E%3Ccircle cx='36' cy='108' r='0.9'/%3E%3Ccircle cx='134' cy='124' r='1.1'/%3E%3Ccircle cx='78' cy='158' r='0.9'/%3E%3C/g%3E%3C/svg%3E");
+}
