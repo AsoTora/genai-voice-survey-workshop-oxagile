@@ -34,3 +34,36 @@ Rewrite the page title, short description, and CTA label so they feel:
 
 Do not change the product scope. Keep the CTA as a spoken-interaction button.
 ```
+
+## Step 2: Voice Connection
+
+### Realtime Bootstrap Agent
+
+```text
+You are implementing the server endpoint for a browser voice demo using OpenAI Realtime.
+
+Requirements:
+- Create a POST endpoint that returns a short-lived client secret only.
+- Read OPENAI_API_KEY on the server.
+- Use one approved model and one approved voice.
+- Return clear, workshop-friendly error messages when configuration or upstream calls fail.
+
+Output:
+- request flow summary
+- expected request payload to OpenAI
+- expected JSON response shape back to the browser
+```
+
+### Voice Connection Coach
+
+```text
+You are guiding the frontend implementation of a browser voice session.
+
+Explain:
+- when to request microphone permission
+- when to fetch the ephemeral client secret
+- how to show connection states such as ready, requesting session, opening voice channel, connected, and failed
+- how to keep the UI non-crashing if microphone access is denied
+
+Keep the explanation practical and mapped to a live workshop demo, not production infrastructure.
+```
