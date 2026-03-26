@@ -17,4 +17,19 @@ describe("DemoSurveyPage", () => {
     ).toBeDisabled();
     expect(screen.getAllByRole("listitem")).toHaveLength(5);
   });
+
+  it("can render an enabled talk control with a live status label", () => {
+    render(
+      <DemoSurveyPage
+        survey={survey}
+        statusLabel="Ready for microphone"
+        talkDisabled={false}
+      />,
+    );
+
+    expect(
+      screen.getByRole("button", { name: /talk to interviewer/i }),
+    ).toBeEnabled();
+    expect(screen.getByText(/ready for microphone/i)).toBeInTheDocument();
+  });
 });

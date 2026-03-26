@@ -3,6 +3,7 @@ import { createRequestHandler } from "@react-router/express";
 import express from "express";
 
 import { healthRouter } from "./health";
+import { tokenRouter } from "./token";
 
 declare module "react-router" {
   interface AppLoadContext {
@@ -13,6 +14,8 @@ declare module "react-router" {
 export const app = express();
 
 app.use(healthRouter);
+app.use(express.json());
+app.use(tokenRouter);
 app.use(
   createRequestHandler({
     build: () => import("virtual:react-router/server-build"),

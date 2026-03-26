@@ -10,7 +10,21 @@ type DemoSurvey = {
   questions: string[];
 };
 
-export function DemoSurveyPage({ survey }: { survey: DemoSurvey }) {
+type DemoSurveyPageProps = {
+  survey: DemoSurvey;
+  onTalk?: () => void;
+  statusLabel?: string;
+  talkDisabled?: boolean;
+  errorMessage?: string | null;
+};
+
+export function DemoSurveyPage({
+  survey,
+  onTalk,
+  statusLabel = "Waiting for step-2",
+  talkDisabled = true,
+  errorMessage = null,
+}: DemoSurveyPageProps) {
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col justify-center px-6 py-12 sm:px-10 lg:px-12">
       <Card className="overflow-hidden">
@@ -49,17 +63,20 @@ export function DemoSurveyPage({ survey }: { survey: DemoSurvey }) {
               </p>
               <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-muted)]">
                 <Radio className="size-4" />
-                Waiting for step-2
+                {statusLabel}
               </span>
             </div>
             <p className="mt-4 text-sm leading-7 text-[var(--color-muted)]">
-              The interviewer button is visible here on purpose. Step 2 will wire it to the
-              Realtime token endpoint and browser audio session.
+              The interviewer button is visible here on purpose. The next workshop step
+              wires it to the Realtime token endpoint and browser audio session.
             </p>
-            <Button className="mt-6 gap-2" disabled>
+            <Button className="mt-6 gap-2" disabled={talkDisabled} onClick={onTalk}>
               <Mic className="size-4" />
               Talk to Interviewer
             </Button>
+            {errorMessage ? (
+              <p className="mt-4 text-sm leading-7 text-red-700">{errorMessage}</p>
+            ) : null}
           </section>
         </CardContent>
       </Card>
