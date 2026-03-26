@@ -1,0 +1,11 @@
+{
+  "title": "Employee Experience Pulse",
+  "description": "A short voice interview about day-to-day work, leadership support, and what would most improve the employee experience.",
+  "questions": [
+    "How would you describe your overall experience at work over the past few months?",
+    "What parts of your job give you the most energy, and what tends to drain it?",
+    "How supported do you feel by your manager and immediate team?",
+    "What, if anything, makes it harder for you to do your best work consistently?",
+    "If you could change one thing about the employee experience here, what would it be?"
+  ]
+}
