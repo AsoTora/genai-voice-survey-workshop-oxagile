@@ -1,5 +1,6 @@
 import { Mic, Radio } from "lucide-react";
 
+import type { TranscriptEntry } from "../lib/transcript-utils";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
@@ -16,6 +17,7 @@ type DemoSurveyPageProps = {
   statusLabel?: string;
   talkDisabled?: boolean;
   errorMessage?: string | null;
+  transcriptEntries?: TranscriptEntry[];
 };
 
 export function DemoSurveyPage({
@@ -24,6 +26,7 @@ export function DemoSurveyPage({
   statusLabel = "Waiting for step-2",
   talkDisabled = true,
   errorMessage = null,
+  transcriptEntries = [],
 }: DemoSurveyPageProps) {
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col justify-center px-6 py-12 sm:px-10 lg:px-12">
@@ -77,6 +80,35 @@ export function DemoSurveyPage({
             {errorMessage ? (
               <p className="mt-4 text-sm leading-7 text-red-700">{errorMessage}</p>
             ) : null}
+
+            <div className="mt-6 rounded-[1.5rem] border border-[var(--color-line)] bg-[var(--color-panel-strong)] p-4">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--color-accent)]">
+                Live transcript
+              </p>
+              {transcriptEntries.length === 0 ? (
+                <p className="mt-3 text-sm leading-7 text-[var(--color-muted)]">
+                  Transcript bubbles arrive in step-3 once the assistant starts the interview.
+                </p>
+              ) : (
+                <div className="mt-4 space-y-3">
+                  {transcriptEntries.map((entry) => (
+                    <div
+                      className={
+                        entry.role === "assistant"
+                          ? "rounded-[1.5rem] bg-[var(--color-accent)] px-4 py-3 text-sm leading-7 text-white"
+                          : "rounded-[1.5rem] border border-[var(--color-line)] bg-white px-4 py-3 text-sm leading-7 text-[var(--color-ink)]"
+                      }
+                      key={entry.id}
+                    >
+                      <p className="mb-1 font-mono text-[11px] uppercase tracking-[0.18em] opacity-75">
+                        {entry.role}
+                      </p>
+                      <p>{entry.text}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
           </section>
         </CardContent>
       </Card>

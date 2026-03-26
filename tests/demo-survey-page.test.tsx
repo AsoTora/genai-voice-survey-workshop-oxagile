@@ -32,4 +32,21 @@ describe("DemoSurveyPage", () => {
     ).toBeEnabled();
     expect(screen.getByText(/ready for microphone/i)).toBeInTheDocument();
   });
+
+  it("renders transcript turns when the interview is live", () => {
+    render(
+      <DemoSurveyPage
+        survey={survey}
+        statusLabel="Connected"
+        talkDisabled
+        transcriptEntries={[
+          { id: "assistant-1", role: "assistant", text: "Welcome to the survey." },
+          { id: "user-1", role: "user", text: "Thanks, let's do it." },
+        ]}
+      />,
+    );
+
+    expect(screen.getByText(/welcome to the survey/i)).toBeInTheDocument();
+    expect(screen.getByText(/thanks, let's do it/i)).toBeInTheDocument();
+  });
 });

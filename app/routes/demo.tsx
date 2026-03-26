@@ -2,6 +2,11 @@ import type { Route } from "./+types/demo";
 import { useEffect, useRef, useState } from "react";
 import survey from "../data/survey.json";
 import { DemoSurveyPage } from "../components/demo-survey-page";
+import { buildInterviewerInstructions } from "../lib/interviewer-prompt";
+import {
+  transcriptEntriesFromHistory,
+  type TranscriptEntry,
+} from "../lib/transcript-utils";
 import {
   WORKSHOP_REALTIME_MODEL,
   WORKSHOP_REALTIME_VOICE,
@@ -21,6 +26,7 @@ export default function DemoRoute() {
   const [status, setStatus] = useState("Ready for microphone");
   const [isConnecting, setIsConnecting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [transcriptEntries, setTranscriptEntries] = useState<TranscriptEntry[]>([]);
   const sessionRef = useRef<{ close?: () => void } | null>(null);
 
   useEffect(() => {
@@ -56,8 +62,7 @@ export default function DemoRoute() {
       const agent = new RealtimeAgent({
         name: "Survey Interviewer",
         voice: WORKSHOP_REALTIME_VOICE,
-        instructions:
-          "You are preparing to conduct an employee experience survey. For now, stay connected, confirm readiness when asked, and wait for the workshop to add the interview flow.",
+        instructions: buildInterviewerInstructions(survey),
       });
 
       const session = new RealtimeSession(agent, {
@@ -70,13 +75,18 @@ export default function DemoRoute() {
         setIsConnecting(false);
       });
 
+      session.on("history_updated", (history) => {
+        setTranscriptEntries(transcriptEntriesFromHistory(history));
+      });
+
       await session.connect({
         apiKey: tokenPayload.clientSecret,
         model: WORKSHOP_REALTIME_MODEL,
       });
 
       sessionRef.current = session;
-      setStatus("Connected");
+      setStatus("Interview live");
+      session.transport.requestResponse?.();
     } catch (error) {
       setStatus("Connection failed");
       setErrorMessage(error instanceof Error ? error.message : "Could not connect.");
@@ -91,7 +101,8 @@ export default function DemoRoute() {
       onTalk={handleTalk}
       statusLabel={status}
       survey={survey}
-      talkDisabled={isConnecting || status === "Connected"}
+      talkDisabled={isConnecting || status === "Interview live"}
+      transcriptEntries={transcriptEntries}
     />
   );
 }
