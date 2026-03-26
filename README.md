@@ -1,5 +1,7 @@
 # Voice Survey Workshop
 
+![Oxagile logo](public/oxagile-logo.svg)
+
 Public starter repo for a 60-minute live workshop that builds a voice-powered survey app with OpenAI Realtime, React Router v7, and Express.
 
 ## What This Repo Is
